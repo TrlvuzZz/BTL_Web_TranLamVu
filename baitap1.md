@@ -386,6 +386,39 @@ web2.l4mvu.id.vn
 
 Trong file `nginx/default.conf`, hai khối `server` được cấu hình với hai `server_name` khác nhau.
 
+Nội dung file `default.conf`
+```nginx
+server {
+    listen 80;
+    server_name web1.l4mvu.id.vn;
+
+    root /var/www/website1;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+server {
+    listen 80;
+    server_name web2.l4mvu.id.vn;
+
+    root /var/www/website2;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location /api/ {
+        proxy_pass http://nodered:1880;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
+
 Website 1 sử dụng:
 
 ```text
