@@ -412,3 +412,15 @@ Sau khi hoàn thành cấu hình, hệ thống đã chạy thành công hai webs
 - `web2.l4mvu.id.vn` → Website 2
 
 Cả hai website đều được xử lý bởi Nginx trong Docker và có thể truy cập từ Internet thông qua Cloudflare Tunnel.
+
+## 5. Tổng kết và bài học kinh nghiệm:
+
+- Kết quả đạt được:
++ Triển khai thành công hai website trên cùng một máy chủ ảo: máy ảo VMware chạy Ubuntu 26.04.1 LTS, Docker Compose quản lý 5 service (nginx, nodered, mariadb, phpmyadmin, cloudflared).
++ Nginx phục vụ hai website qua hai tên miền thật web1.l4mvu.id.vn và web2.l4mvu.id.vn, Cloudflare Tunnel `lvubuntu-tunnel` ở trạng thái Healthy với 2 route; cả hai tên miền đều đã kiểm chứng trả về HTTP 200.
+
+- Bài học kinh nghiệm:
++ Tách cấu hình khỏi mã nguồn: mật khẩu MariaDB và token Cloudflare Tunnel đưa qua biến môi trường trong file `.env`, file này được `.gitignore` chặn nên không lọt lên GitHub; ai clone repo về cũng phải tự tạo `.env` với đủ 5 biến thì hệ thống mới chạy được.
++ Tên file cấu hình của Compose v2 là `compose.yaml`, không còn bắt buộc là `docker-compose.yml` như các tài liệu cũ.
++ Mỗi service trong `compose.yaml` phải khai báo đúng tên mạng nội bộ thì Nginx mới proxy được sang Node-RED.
++ Một máy chủ duy nhất vẫn có thể phục vụ nhiều website qua tên miền thật mà không cần mua hosting riêng.
