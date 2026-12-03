@@ -114,8 +114,8 @@ Kiểm tra trạng thái hoạt động:
 docker compose ps
 ```
 
-Nội dung file `docker-compose.yaml`
-```yaml
+Nội dung file `docker-compose.yml`
+```yml
 services:
 
   nginx:
@@ -313,7 +313,7 @@ Sau khi container kết nối thành công, Tunnel chuyển sang trạng thái `
 
 #### 3.5.5. Thêm Cloudflare vào Docker Compose
 
-Dịch vụ Cloudflare được thêm vào file `compose.yaml` và sử dụng Tunnel Token được lưu trong file `.env`.
+Dịch vụ Cloudflare được thêm vào file `docker-compose.yml` và sử dụng Tunnel Token được lưu trong file `.env`.
 
 Khởi chạy lại các dịch vụ:
 
@@ -482,5 +482,5 @@ Kết quả đạt được:
 
 Bài học kinh nghiệm:
 + Tách cấu hình khỏi mã nguồn: mật khẩu MariaDB và token Cloudflare Tunnel đưa qua biến môi trường trong file `.env`, file này được `.gitignore` chặn nên không lọt lên GitHub; ai clone repo về cũng phải tự tạo `.env` với đủ 5 biến thì hệ thống mới chạy được.
-+ Mỗi service trong `compose.yaml` phải khai báo đúng tên mạng nội bộ thì Nginx mới proxy được sang Node-RED.
++ Mỗi service trong `docker-compose.yml` phải khai báo đúng tên mạng nội bộ thì Nginx mới proxy được sang Node-RED.
 + Một máy chủ duy nhất vẫn có thể phục vụ nhiều website qua tên miền thật mà không cần mua hosting riêng.
