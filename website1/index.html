@@ -2,9 +2,225 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website 1 — Trần Lâm Vũ | BTL Web</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #F5EFE6;
+            color: #2E2118;
+            margin: 0;
+            padding: 24px 16px 40px;
+        }
+
+        .wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #5D3A1A, #8B5E34);
+            border-radius: 24px;
+            padding: 40px 32px 36px;
+            text-align: center;
+            color: #FFF8EE;
+            box-shadow: 0 12px 32px rgba(93, 58, 26, 0.25);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 248, 238, 0.5);
+            border-radius: 999px;
+            padding: 6px 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 0 0 10px 0;
+        }
+
+        .hero p.sub {
+            margin: 0;
+            font-size: 15px;
+            color: #EFE3D0;
+            line-height: 1.6;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: #FFFDF8;
+            border: 1px solid #E8DCC8;
+            border-radius: 14px;
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .info-card .label {
+            font-size: 12px;
+            color: #8A7A68;
+            margin-bottom: 4px;
+        }
+
+        .info-card .value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #FFFDF8;
+            border: 1px solid #E8DCC8;
+            border-radius: 20px;
+            padding: 28px 30px;
+            margin-top: 20px;
+            box-shadow: 0 6px 24px rgba(93, 58, 26, 0.08);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin: 0 0 18px 0;
+            color: #5D3A1A;
+        }
+
+        .service {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #F0E8DA;
+        }
+
+        .service:last-of-type {
+            border-bottom: none;
+        }
+
+        .num {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #6B4226;
+            color: #FFF8EE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .service p {
+            margin: 0;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .foot {
+            text-align: center;
+            font-size: 12px;
+            color: #9A8A76;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 640px) {
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="hero">
+        <span class="badge">WEBSITE 1 &middot; MULTI-DOMAIN HOSTING (NGINX VIRTUAL HOST)</span>
+        <h1>Trần Lâm Vũ</h1>
+        <p class="sub">Triển khai 02 website trên cùng một máy chủ bằng Docker Compose,<br>Nginx và Cloudflare Tunnel</p>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <div class="label">Họ và tên</div>
+            <div class="value">Trần Lâm Vũ</div>
+        </div>
+        <div class="info-card">
+            <div class="label">Mã sinh viên</div>
+            <div class="value">K235510205299</div>
+        </div>
+        <div class="info-card">
+            <div class="label">Lớp</div>
+            <div class="value">K59KTP.K01</div>
+        </div>
+        <div class="info-card">
+            <div class="label">Học phần</div>
+            <div class="value">Phát triển ứng dụng trên nền web</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Kiến trúc 05 dịch vụ Microservices (Bài tập 1)</h2>
+
+        <div class="service">
+            <div class="num">01</div>
+            <p><strong>Nginx:</strong> Phục vụ 2 website qua 2 tên miền (web1 &amp; web2) và định tuyến đường dẫn /api/ sang Node-RED.</p>
+        </div>
+
+        <div class="service">
+            <div class="num">02</div>
+            <p><strong>Node-RED:</strong> Backend xây dựng RESTful API kiểm tra độ mạnh mật khẩu, trả dữ liệu JSON.</p>
+        </div>
+
+        <div class="service">
+            <div class="num">03</div>
+            <p><strong>MariaDB:</strong> Hệ quản trị cơ sở dữ liệu quan hệ, chạy trong mạng nội bộ Docker.</p>
+        </div>
+
+        <div class="service">
+            <div class="num">04</div>
+            <p><strong>phpMyAdmin:</strong> Giao diện web quản trị cơ sở dữ liệu MariaDB.</p>
+        </div>
+
+        <div class="service">
+            <div class="num">05</div>
+            <p><strong>Cloudflared:</strong> Đưa tên miền thật ra Internet an toàn qua HTTPS bằng Cloudflare Tunnel.</p>
+        </div>
+
+    </div>
+
+    <p class="foot">BTL_Web_TranLamVu &middot; Domain: web1.l4mvu.id.vn</p>
+
+</div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
     <title>Website 1</title>
 </head>
 <body>
+<div style="text-align: center; margin: 20px;">
+    <p><strong>Họ tên:</strong> Trần Lâm Vũ</p>
+    <p><strong>MSSV:</strong> K235510205299</p>
+    <p><strong>Lớp:</strong> K59KTP.K01</p>
+    <p><strong>Học phần:</strong> Phát triển ứng dụng trên nền web</p>
+</div>
     <h1>Website 1</h1>
     <p>Nginx + Docker Compose hoạt động thành công.</p>
 </body>

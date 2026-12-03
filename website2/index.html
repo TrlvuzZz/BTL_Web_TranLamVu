@@ -4,6 +4,289 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kiểm tra độ mạnh mật khẩu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #F5EFE6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #2E2118;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #FFFDF8;
+            border: 1px solid #E8DCC8;
+            padding: 32px 28px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(93, 58, 26, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 22px;
+            margin: 0 0 8px 0;
+            color: #5D3A1A;
+        }
+
+        .info {
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #8A7A68;
+            border-bottom: 1px solid #F0E8DA;
+            padding-bottom: 16px;
+            margin: 0 0 22px 0;
+        }
+
+        .info strong {
+            color: #2E2118;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 13px 48px 13px 14px;
+            border: 1.5px solid #E0D5C0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .password-box input:focus {
+            border-color: #8B5E34;
+            box-shadow: 0 0 0 3px rgba(139, 94, 52, 0.18);
+        }
+
+        .show-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            user-select: none;
+            font-size: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 16px;
+            border: none;
+            border-radius: 999px;
+            background: #6B4226;
+            color: #FFF8EE;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #5D3A1A;
+        }
+
+        .meter {
+            display: flex;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .meter span {
+            flex: 1;
+            height: 8px;
+            border-radius: 999px;
+            background: #EFE8DA;
+        }
+
+        #result {
+            margin-top: 16px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 999px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .foot {
+            text-align: center;
+            font-size: 12px;
+            color: #9A8A76;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Kiểm tra độ mạnh mật khẩu</h2>
+
+    <p class="info">
+        <strong>Trần Lâm Vũ</strong> — MSSV: K235510205299<br>
+        Lớp: K59KTP.K01 — Học phần: Phát triển ứng dụng trên nền web
+    </p>
+
+    <div class="password-box">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Nhập mật khẩu"
+            onkeydown="if (event.key === 'Enter') checkPassword()"
+        >
+
+        <span
+            class="show-password"
+            onclick="showPassword()"
+            id="eye"
+        >
+            👁
+        </span>
+
+    </div>
+
+    <button onclick="checkPassword()">
+        Kiểm tra
+    </button>
+
+    <div class="meter" id="meter" style="display: none;">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div id="result"></div>
+
+    <p class="foot">API: Node-RED &middot; Nginx proxy /api/</p>
+
+</div>
+
+<script>
+
+    // Hiện / ẩn mật khẩu
+    function showPassword() {
+
+        const input = document.getElementById("password");
+        const eye = document.getElementById("eye");
+
+        if (input.type === "password") {
+
+            input.type = "text";
+            eye.innerHTML = "🙈";
+
+        } else {
+
+            input.type = "password";
+            eye.innerHTML = "👁";
+
+        }
+    }
+
+
+    // Màu theo mức độ mạnh
+    function levelColor(level) {
+
+        if (level === "Mạnh") return "#2E7D32";
+        if (level === "Trung bình") return "#B7791F";
+        return "#C0392B";
+    }
+
+
+    // Gọi API Node-RED
+    function checkPassword() {
+
+        const password =
+            document.getElementById("password").value;
+
+        const result =
+            document.getElementById("result");
+
+        const meter =
+            document.getElementById("meter");
+
+        if (password === "") {
+
+            result.innerHTML =
+                "Vui lòng nhập mật khẩu.";
+
+            meter.style.display = "none";
+
+            return;
+        }
+
+        fetch(
+            "/api/check-password?password=" +
+            encodeURIComponent(password)
+        )
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            const color = levelColor(data.level);
+
+            const bars = meter.querySelectorAll("span");
+            bars.forEach((bar, i) => {
+                bar.style.background = i < data.score ? color : "#EFE8DA";
+            });
+            meter.style.display = "flex";
+
+            result.innerHTML =
+                "<b>Điểm:</b> " + data.score + "/5" +
+                "<br>" +
+                "<b>Độ mạnh:</b> " +
+                "<span class=\"level-badge\" style=\"background:" + color + "\">" +
+                data.level + "</span>" +
+                "<br>" +
+                "<b>Đánh giá:</b> " + data.message;
+
+        })
+
+        .catch(error => {
+
+            result.innerHTML =
+                "Không thể kết nối tới API.";
+
+            meter.style.display = "none";
+
+            console.error(error);
+        });
+    }
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra độ mạnh mật khẩu</title>
 
     <style>
         body {
