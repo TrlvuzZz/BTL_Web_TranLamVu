@@ -99,7 +99,7 @@ Sử dụng Docker Compose để triển khai các dịch vụ cần thiết cho
 Các dịch vụ được cấu hình trong file:
 
 ```text
-compose.yaml
+docker-compose.yaml
 ```
 
 Khởi chạy toàn bộ container:
@@ -112,6 +112,67 @@ Kiểm tra trạng thái hoạt động:
 
 ```bash
 docker compose ps
+```
+
+Nội dung file `docker-compose.yaml`
+```yaml
+services:
+
+  nginx:
+    image: nginx:alpine
+    container_name: web_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+      - ./website1:/var/www/website1:ro
+      - ./website2:/var/www/website2:ro
+    restart: unless-stopped
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: web_nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:latest
+    container_name: web_mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: web_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: web_cloudflared
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
+volumes:
+  nodered_data:
+  mariadb_data:
 ```
 
 Kết quả cho thấy các container **Nginx, Node-RED, MariaDB và phpMyAdmin** đã được khởi chạy thành công.
