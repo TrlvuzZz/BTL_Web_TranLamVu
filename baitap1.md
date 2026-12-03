@@ -99,7 +99,7 @@ Sử dụng Docker Compose để triển khai các dịch vụ cần thiết cho
 Các dịch vụ được cấu hình trong file:
 
 ```text
-docker-compose.yaml
+docker-compose.yml
 ```
 
 Khởi chạy toàn bộ container:
