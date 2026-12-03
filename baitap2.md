@@ -219,11 +219,13 @@ Website có thể nhập mật khẩu, hiện hoặc ẩn mật khẩu và hiể
 ## 5. Tổng kết và bài học kinh nghiệm
 
 Kết quả đạt được:
+
 - Xây dựng xong API kiểm tra độ mạnh mật khẩu bằng Node-RED: luồng gồm http in → function → http response, hàm function tự thiết kế với 5 tiêu chí chấm điểm 0–5 và phân loại Yếu / Trung bình / Mạnh.
 - Nginx trên web2 proxy đường dẫn `/api/` sang Node-RED, trang web gọi API bằng `fetch()` kết hợp `encodeURIComponent()`.
 - API đã kiểm chứng qua tên miền thật: `abc` cho điểm 1 (Yếu), `Abc123` cho điểm 3 (Trung bình), `Hello123!` cho điểm 5 (Mạnh).
 
 Bài học kinh nghiệm:
+
 - Nên tự thiết kế thuật toán thay vì sao chép ví dụ trong đề: 5 tiêu chí chấm điểm do nhóm tự đặt ra nên vừa khớp với yêu cầu "thuật toán tự thiết kế", vừa dễ giải thích khi bảo vệ.
 - Node-RED chỉ nên lộ ra ngoài qua Nginx (đường dẫn `/api/`) chứ không mở thẳng cổng 1880 ra Internet.
 - Phía trình duyệt phải mã hoá mật khẩu bằng `encodeURIComponent()` trước khi gửi để các ký tự đặc biệt không làm vỡ query string.
